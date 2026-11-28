@@ -13,18 +13,25 @@ export type SiteSettings = {
   instagramUrl: string;
   contactEmail: string;
   about: Doc;
+  /** "About the Author" section at the top of the About page. */
+  authorTitle: string;
+  authorPhotoId: string | null;
+  authorBio: Doc;
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   publicationName: "Ananta Stree",
   tagline: "A space created by women, for women. Celebrating the infinite power within every woman.",
-  authorName: "Ananta Stree",
+  authorName: "Sneha Acharya",
   authorShortBio: "",
   timezone: "America/Chicago",
   featuredArticleId: null,
   instagramUrl: "https://www.instagram.com/ananta_stree/",
   contactEmail: "snehaacharya22@gmail.com",
   about: { type: "doc", content: [{ type: "paragraph" }] },
+  authorTitle: "Founder & Writer",
+  authorPhotoId: null,
+  authorBio: { type: "doc", content: [{ type: "paragraph" }] },
 };
 
 const KEYS = Object.keys(DEFAULT_SETTINGS) as (keyof SiteSettings)[];

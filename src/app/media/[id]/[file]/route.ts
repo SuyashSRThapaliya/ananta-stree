@@ -23,9 +23,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   if (!isPublic) {
     // A scheduled post may have just gone live: check before refusing.
     const res = await db.execute<{ n: number }>(sql`
-      select count(*)::int as n from articles where status = 'published' and published_at <= now()
-      and (published_featured_media_id = ${id} or published_content::text like ${"%" + id + "%"})`);
-    if (res.rows[0].n > 0) {
+      select (select count(*)::int from articles where status = 'published' and published_at <= now()
+      and (published_featured_media_id = ${id} or published_content::text like ${"%" + id + "%"})
+      ) + (select count(*)::int from settings where key in ('authorPhotoId', 'authorBio') and value::text like ${"%" + id + "%"}) as n`);
+    if (Number(res.rows[0].n) > 0) {
       isPublic = true;
       await db.update(media).set({ isPublic: true }).where(eq(media.id, id));
     }

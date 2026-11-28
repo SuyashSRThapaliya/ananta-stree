@@ -14,6 +14,7 @@ import { zonedLocalToUtc } from "@/lib/time";
 import { slugify } from "@/lib/slug";
 import { isCategory } from "@/lib/categories";
 import { runDueJobs } from "@/lib/jobs";
+import { refreshMediaVisibility } from "@/lib/media";
 import { sendEmail } from "@/lib/email/transport";
 import { issueEmail } from "@/lib/email/templates";
 import { normalizeEmail } from "@/lib/subscribers";
@@ -116,7 +117,7 @@ export async function deleteTopicAction(form: FormData) {
   revalidatePath("/dashboard/topics");
 }
 
-export async function saveSettingsAction(patch: Partial<Pick<SiteSettings, "publicationName" | "tagline" | "authorName" | "authorShortBio" | "timezone" | "instagramUrl" | "contactEmail">> & { about?: Doc }) {
+export async function saveSettingsAction(patch: Partial<Pick<SiteSettings, "publicationName" | "tagline" | "authorName" | "authorShortBio" | "timezone" | "instagramUrl" | "contactEmail" | "authorTitle" | "authorPhotoId">> & { about?: Doc; authorBio?: Doc }) {
   return wrap(async () => {
     if (patch.timezone !== undefined) {
       try { new Intl.DateTimeFormat("en-US", { timeZone: patch.timezone }); } catch { throw new EditorialError("Unknown time zone."); }
@@ -139,6 +140,19 @@ export async function saveSettingsAction(patch: Partial<Pick<SiteSettings, "publ
       if (e && !normalizeEmail(e)) throw new EditorialError("Enter a valid contact email, or leave it empty.");
       await setSetting("contactEmail", e);
     }
+    if (patch.authorTitle !== undefined) await setSetting("authorTitle", patch.authorTitle.trim().slice(0, 120));
+    if (patch.authorPhotoId !== undefined) {
+      const id = patch.authorPhotoId || null;
+      if (id && !isId(id)) throw new EditorialError("Choose the photo again.");
+      await setSetting("authorPhotoId", id);
+    }
+    if (patch.authorBio) {
+      if (patch.authorBio.type !== "doc") throw new EditorialError("Invalid bio.");
+      if (JSON.stringify(patch.authorBio).length > 200_000) throw new EditorialError("The bio is too long.");
+      const { stripPrivate } = await import("@/lib/content/walk");
+      await setSetting("authorBio", stripPrivate(patch.authorBio));
+    }
+    if (patch.authorPhotoId !== undefined || patch.authorBio) await refreshMediaVisibility();
     if (patch.about) {
       if (patch.about.type !== "doc") throw new EditorialError("Invalid About page.");
       const { stripPrivate } = await import("@/lib/content/walk");

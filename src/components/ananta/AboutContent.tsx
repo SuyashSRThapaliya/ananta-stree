@@ -1,11 +1,11 @@
 "use client";
 import { motion } from "framer-motion";
 
-export default function About() {
+export default function About({ afterAuthor = false }: { afterAuthor?: boolean }) {
   return (
     <>
         {/* Hero Section */}
-        <section className="pt-32 pb-16 hero-gradient relative overflow-hidden">
+        <section className={`${afterAuthor ? "pt-20" : "pt-32"} pb-16 hero-gradient relative overflow-hidden`}>
           {/* Decorative Elements */}
           <div className="absolute top-20 right-10 w-64 h-64 opacity-50">
             {/* eslint-disable-next-line @next/next/no-img-element */}

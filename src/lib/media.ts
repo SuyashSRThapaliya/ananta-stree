@@ -49,6 +49,9 @@ export async function refreshMediaVisibility() {
   const rows = await db.select({ content: articles.publishedContent, featured: articles.publishedFeaturedMediaId })
     .from(articles).where(and(eq(articles.status, "published"), sql`${articles.publishedAt} <= now()`));
   const ids = new Set<string>();
+  // Images used on the About page (author photo, images in the bio) are public too.
+  const settingRows = await db.execute<{ v: string }>(sql`select value::text as v from settings where key in ('authorPhotoId', 'authorBio')`);
+  for (const r of settingRows.rows) for (const m of r.v.matchAll(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g)) ids.add(m[0]);
   for (const r of rows) {
     if (r.featured) ids.add(r.featured);
     if (r.content) for (const id of collectMediaIds(r.content as Doc)) ids.add(id);
