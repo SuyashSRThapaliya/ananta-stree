@@ -1,0 +1,17 @@
+# Runs the publication/newsletter queue every 5 minutes for free.
+# Needed on Vercel's Hobby plan, whose built-in cron runs only once a day.
+# Add repository secrets SITE_URL (https://your-domain.com) and CRON_SECRET.
+name: Process queue
+on:
+  schedule: [{ cron: "*/5 * * * *" }]
+  workflow_dispatch: {}
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Call /api/cron/tick
+        run: |
+          curl --fail --silent --show-error --max-time 90 -X POST \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "${{ secrets.SITE_URL }}/api/cron/tick"
