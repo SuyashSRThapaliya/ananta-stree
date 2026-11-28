@@ -20,7 +20,7 @@ export default function About({ afterAuthor = false }: { afterAuthor?: boolean }
               className="max-w-3xl mx-auto text-center"
             >
               <h1 className="font-heading text-5xl md:text-6xl font-semibold mb-6">
-                About <span className="text-primary">Ananta_Stree</span>
+                About <span className="text-primary">Ananta Stree</span>
               </h1>
               <p className="text-xl text-muted-foreground">
                 A safe place where you land to explore, understand, and celebrate the journey of being a female.
@@ -41,7 +41,7 @@ export default function About({ afterAuthor = false }: { afterAuthor?: boolean }
                 className="floating-card p-8 md:p-12"
               >
                 <h2 className="font-heading text-3xl md:text-4xl font-semibold mb-6 text-center">
-                  Why Ananta_Stree?
+                  Why Ananta Stree?
                 </h2>
                 
                 <div className="prose prose-lg max-w-none text-muted-foreground">
@@ -58,7 +58,7 @@ export default function About({ afterAuthor = false }: { afterAuthor?: boolean }
                   </div>
 
                   <p className="text-lg leading-relaxed text-center italic">
-                    "Ananta_Stree is a space created by women, for women. It is a safe place where you land to explore, understand, and celebrate the journey of being a female."
+                    "Ananta Stree is a space created by women, for women. It is a safe place where you land to explore, understand, and celebrate the journey of being a female."
                   </p>
                 </div>
               </motion.div>
@@ -127,7 +127,7 @@ export default function About({ afterAuthor = false }: { afterAuthor?: boolean }
                 Our Core Values
               </h2>
               <p className="text-muted-foreground max-w-xl mx-auto">
-                These principles guide everything we do at Ananta_Stree.
+                These principles guide everything we do at Ananta Stree.
               </p>
             </motion.div>
 
