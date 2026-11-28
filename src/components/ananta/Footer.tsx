@@ -45,7 +45,7 @@ export default function Footer({ name, tagline, instagramUrl, contactEmail }: { 
             <div className="lg:col-span-1">
               <Link href="/" className="inline-block mb-4">
                 <span className="font-heading text-2xl font-semibold">
-                  {first}{rest.length > 0 && <><span className="text-primary">{rest.join(" ")}</span></>}
+                  {first}{rest.length > 0 && <><span className="text-primary"> </span>{rest.join(" ")}</>}
                 </span>
               </Link>
               <p className="text-muted-foreground text-sm mb-6">{tagline}</p>
