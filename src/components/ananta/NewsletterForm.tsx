@@ -21,7 +21,7 @@ export default function NewsletterForm() {
           <input id={`${id}-email`} type="email" name="email" placeholder="Enter your email" required autoComplete="email"
             aria-describedby={`${id}-msg`} aria-invalid={(state.status === "error" && !edited) || undefined}
             className="w-full px-5 py-4 bg-card rounded-full border-2 border-border focus:border-primary focus:outline-none transition-colors text-foreground placeholder:text-muted-foreground"
-            onChange={onType} disabled={pending} />
+            onChange={onType} onFocus={onType} disabled={pending} />
         </div>
         <div className="sr-only" aria-hidden="true">
           <label htmlFor={`${id}-company`}>Leave this empty</label>
