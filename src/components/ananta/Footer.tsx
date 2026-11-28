@@ -45,7 +45,7 @@ export default function Footer({ name, tagline, instagramUrl, contactEmail }: { 
             <div className="lg:col-span-1">
               <Link href="/" className="inline-block mb-4">
                 <span className="font-heading text-2xl font-semibold">
-                  {first}{rest.length > 0 && <><span className="text-primary">_</span>{rest.join(" ")}</>}
+                  {first}{rest.length > 0 && <><span className="text-primary">{rest.join(" ")}</span></>}
                 </span>
               </Link>
               <p className="text-muted-foreground text-sm mb-6">{tagline}</p>
@@ -78,7 +78,7 @@ export default function Footer({ name, tagline, instagramUrl, contactEmail }: { 
             ))}
           </div>
           <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-muted-foreground">© {currentYear} {name.replace(/\s+/g, "_")}. All rights reserved.</p>
+            <p className="text-sm text-muted-foreground">© {currentYear} {name.replace(/\s+/g, " ")}. All rights reserved.</p>
           </div>
         </div>
       </div>
