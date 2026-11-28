@@ -34,7 +34,7 @@ export default function ArticleView(p: ArticleViewProps) {
         <div className="container mx-auto px-4">
           <FadeIn className="max-w-3xl mx-auto">
             {cat && (
-              <Link href={`/category/${p.category}`} className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8 no-print">
+              <Link href={p.category === "philosophy" ? "/philosophy" : `/category/${p.category}`} className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8 no-print">
                 <ArrowLeft className="h-4 w-4" />Back to {cat}
               </Link>
             )}
@@ -103,7 +103,7 @@ export default function ArticleView(p: ArticleViewProps) {
               <div className="mt-12 pt-8 border-t border-border">
                 <div className="flex flex-wrap gap-2">
                   {p.topics.map((t) => (
-                    <Link key={t.slug} href={`/${p.category ? `category/${p.category}` : "articles"}?topic=${t.slug}#articles`}
+                    <Link key={t.slug} href={`/${p.category === "philosophy" ? "philosophy" : p.category ? `category/${p.category}` : "articles"}?topic=${t.slug}#articles`}
                       className="px-3 py-1.5 bg-muted rounded-full text-sm text-muted-foreground hover:bg-primary/10 transition-colors">
                       #{t.name}
                     </Link>

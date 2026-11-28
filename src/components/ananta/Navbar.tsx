@@ -5,7 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Menu, X, Instagram, Mail, ChevronDown } from "lucide-react";
 import SearchOverlay from "./SearchOverlay";
-import { CATEGORIES } from "@/lib/categories";
+import { CATEGORIES, CATEGORY_MAP } from "@/lib/categories";
 
 interface NavItem {
   label: string;
@@ -25,15 +25,12 @@ const navItems: NavItem[] = [
     ],
   },
   {
+    // Philosophy has its own page; its sub-items open that page filtered to the topic.
     label: "Philosophy",
     href: "/philosophy",
-    children: [
-      { label: "Outreach Programs", href: "/philosophy#outreach" },
-      { label: "Our Approach", href: "/philosophy#approach" },
-      { label: "Community Impact", href: "/philosophy#impact" },
-    ],
+    children: CATEGORY_MAP.philosophy.subs.map((s) => ({ label: s.label, href: `/philosophy?topic=${s.slug}#articles` })),
   },
-  ...CATEGORIES.filter((c) => c.subs.length).map((c) => ({
+  ...CATEGORIES.filter((c) => c.subs.length && c.slug !== "philosophy").map((c) => ({
     label: c.title,
     href: `/category/${c.slug}`,
     children: c.subs.map((s) => ({ label: s.label, href: `/category/${c.slug}?topic=${s.slug}#articles` })),

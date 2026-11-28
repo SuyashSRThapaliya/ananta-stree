@@ -19,8 +19,8 @@ export const CATEGORIES: {
   },
   {
     slug: "philosophy", title: "Philosophy",
-    description: "Our approach is rooted in the belief that every woman deserves access to holistic wellness knowledge.", color: "peach",
-    subs: [],
+    description: "Beyond the how-to: questions about what it means to live, feel, and know as a woman, explored through philosophy, lived experience, and science.", color: "peach",
+    subs: [{ slug: "womanhood-society", label: "Womanhood & Society" }, { slug: "mind-body", label: "Mind & Body" }, { slug: "science-belief", label: "Science & Belief" }],
   },
 ];
 

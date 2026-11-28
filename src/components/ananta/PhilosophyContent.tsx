@@ -1,140 +1,66 @@
 "use client";
+import Link from "next/link";
 import { motion } from "framer-motion";
 
-export default function Philosophy() {
+/** Edit the words here to change the Philosophy page. The ids must match the topic addresses used in the menu. */
+const themes = [
+  {
+    id: "womanhood-society",
+    title: "Womanhood & Society",
+    description: "What does it mean to be a woman in a family, a culture, and a world that expects so much? Reflections on roles, expectations, stigma, and the quiet strength women carry.",
+  },
+  {
+    id: "mind-body",
+    title: "Mind & Body",
+    description: "Our thoughts, emotions, and bodies are not separate. Essays on how hormones, feelings, and self-perception shape one another, and what it means to truly listen to yourself.",
+  },
+  {
+    id: "science-belief",
+    title: "Science & Belief",
+    description: "Between research papers and our grandmothers' wisdom: how we weigh evidence, tradition, and personal experience when making choices about our health.",
+  },
+];
+
+/** Introduction shown above the list of Philosophy articles. */
+export default function PhilosophyIntro() {
   return (
     <>
-        {/* Hero Section */}
-        <section className="pt-32 pb-16 hero-gradient relative overflow-hidden">
-          
-          <div className="container mx-auto px-4 relative z-10">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="max-w-3xl mx-auto text-center"
-            >
-              <h1 className="font-heading text-5xl md:text-6xl font-semibold mb-6">
-                Guided by <span className="text-primary">Purpose</span>
-              </h1>
-              <p className="text-xl text-muted-foreground">
-                Our approach is rooted in the belief that every woman deserves access to holistic wellness knowledge.
-              </p>
-            </motion.div>
-          </div>
-        </section>
+      <section className="pt-32 pb-16 hero-gradient relative overflow-hidden">
+        <div className="container mx-auto px-4 relative z-10">
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-3xl mx-auto text-center">
+            <h1 className="font-heading text-5xl md:text-6xl font-semibold mb-6">
+              Thinking <span className="text-primary">Deeper</span>
+            </h1>
+            <p className="text-xl text-muted-foreground">
+              Beyond the how-to: questions about what it means to live, feel, and know as a woman,
+              explored through philosophy, lived experience, and science.
+            </p>
+          </motion.div>
+        </div>
+      </section>
 
-        {/* Outreach Programs */}
-        <section id="outreach" className="py-24 bg-background">
-          <div className="container mx-auto px-4">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-16"
-            >
-              <h2 className="font-heading text-4xl md:text-5xl font-semibold mb-4">
-                Extending Our Reach
-              </h2>
-              <p className="text-muted-foreground max-w-xl mx-auto">
-                We're committed to making wellness education accessible beyond digital boundaries.
-              </p>
-            </motion.div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              {[
-                {
-                  title: 'Wellness Workshops',
-                  description: 'Interactive sessions covering nutrition, mental health, and self-care practices tailored for women of all ages.',
-                },
-                {
-                  title: 'Community Circles',
-                  description: 'Safe spaces for women to share experiences, seek support, and build meaningful connections.',
-                },
-                {
-                  title: 'Educational Resources',
-                  description: 'Free downloadable guides, infographics, and tools to support your wellness journey.',
-                },
-              ].map((program, index) => (
-                <motion.div
-                  key={program.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className="floating-card p-8"
-                >
-                  <h3 className="font-heading text-xl font-semibold mb-3">{program.title}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{program.description}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Our Approach */}
-        <section id="approach" className="py-24 hero-gradient">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="text-center mb-12"
-              >
-                <h2 className="font-heading text-4xl md:text-5xl font-semibold mb-4">
-                  Evidence Meets Experience
-                </h2>
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {themes.map((t, index) => (
+              <motion.div key={t.id} id={t.id} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }} className="scroll-mt-28">
+                <Link href={`/philosophy?topic=${t.id}#articles`} scroll={false} className="block floating-card p-8 h-full group">
+                  <h2 className="font-heading text-2xl font-semibold mb-3 group-hover:text-primary transition-colors">{t.title}</h2>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{t.description}</p>
+                  <span className="inline-block mt-4 text-primary text-sm font-medium">Read the articles →</span>
+                </Link>
               </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="floating-card p-8 md:p-12"
-              >
-                <div className="grid md:grid-cols-2 gap-8">
-                  <div>
-                    <h3 className="font-heading text-2xl font-semibold mb-4">Evidence-Based Research</h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      Every piece of health information we share is backed by scientific research. We collaborate with healthcare professionals and reference peer-reviewed studies to ensure accuracy and reliability.
-                    </p>
-                  </div>
-                  <div>
-                    <h3 className="font-heading text-2xl font-semibold mb-4">Lived Experiences</h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      We believe in the power of storytelling. Real experiences from real women provide context, relatability, and often insights that research alone cannot capture.
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Community Impact */}
-        <section id="impact" className="py-24 bg-background">
-          <div className="container mx-auto px-4">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-16"
-            >
-              <h2 className="font-heading text-4xl md:text-5xl font-semibold mb-4">
-                Making a Difference
-              </h2>
-              <p className="text-muted-foreground max-w-xl mx-auto">
-                Together, we're building a community that uplifts and empowers women everywhere.
-              </p>
-            </motion.div>
-          </div>
-        </section>
+      <section className="pt-4 pb-2 bg-background">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="font-heading text-3xl md:text-4xl font-semibold">Philosophy Articles</h2>
+        </div>
+      </section>
     </>
   );
 }
-

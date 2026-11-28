@@ -6,8 +6,8 @@ import { Filter } from "lucide-react";
 import ArticleCard from "./ArticleCard";
 import type { CardArticle } from "./types";
 
-export default function CategoryView({ title, description, articles, filters }: {
-  title: string; description: string; articles: CardArticle[]; filters: { slug: string; label: string }[];
+export default function CategoryView({ title, description, articles, filters, hero }: {
+  title: string; description: string; articles: CardArticle[]; filters: { slug: string; label: string }[]; hero?: React.ReactNode;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -41,14 +41,16 @@ export default function CategoryView({ title, description, articles, filters }: 
 
   return (
     <>
-      <section className="pt-32 pb-16 hero-gradient">
-        <div className="container mx-auto px-4">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-3xl mx-auto text-center">
-            <h1 className="font-heading text-5xl md:text-6xl font-semibold mb-6">{title}</h1>
-            <p className="text-xl text-muted-foreground">{description}</p>
-          </motion.div>
-        </div>
-      </section>
+      {hero ?? (
+        <section className="pt-32 pb-16 hero-gradient">
+          <div className="container mx-auto px-4">
+            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-3xl mx-auto text-center">
+              <h1 className="font-heading text-5xl md:text-6xl font-semibold mb-6">{title}</h1>
+              <p className="text-xl text-muted-foreground">{description}</p>
+            </motion.div>
+          </div>
+        </section>
+      )}
 
       <section id="articles" className="py-8 bg-background border-b border-border scroll-mt-24">
         <div className="container mx-auto px-4">

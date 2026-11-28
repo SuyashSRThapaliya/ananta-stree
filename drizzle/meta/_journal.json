@@ -15,6 +15,13 @@
       "when": 1795821642128,
       "tag": "0001_core_sections",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795836372987,
+      "tag": "0002_philosophy_topics",
+      "breakpoints": true
     }
   ]
 }

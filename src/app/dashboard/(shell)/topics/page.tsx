@@ -11,7 +11,7 @@ export default async function Topics() {
   return (
     <>
       <div className="dash-head"><h1>Topics</h1></div>
-      <p className="dash-help">Topics work like labels; a post can have several. Topics that belong to a section (Nourish, Soothe, Love) appear as that section&rsquo;s filter buttons. Nutrition, Recipes, Food &amp; Wellness, Yoga, PCOS Management, Wellness Practices, Self-Love, Self-Care and Personal Growth are linked from the menu, so keep their names and sections.</p>
+      <p className="dash-help">Topics work like labels; a post can have several. Topics that belong to a section (Nourish, Soothe, Love) appear as that section&rsquo;s filter buttons. Nutrition, Recipes, Food &amp; Wellness, Yoga, PCOS Management, Wellness Practices, Self-Love, Self-Care, Personal Growth, Womanhood &amp; Society, Mind &amp; Body and Science &amp; Belief are linked from the menu, so keep their names and sections.</p>
       <NewTopic />
       <ul className="settings-list">
         {rows.map((t) => (
