@@ -8,7 +8,9 @@ export default function AboutAuthor({ name, title, photo, instagramUrl, children
   name: string; title: string; photo: CardImage | null; instagramUrl: string; children: React.ReactNode;
 }) {
   const initials = name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-  const src = photo ? `/media/${photo.id}/${photo.variants.find((w) => w >= 480) ?? photo.variants[photo.variants.length - 1]}.webp` : null;
+  // Serve a sharp copy on high-density (phone/retina) screens: the browser picks from every stored size.
+  const src = photo ? `/media/${photo.id}/${photo.variants.find((w) => w >= 960) ?? photo.variants[photo.variants.length - 1]}.webp` : null;
+  const srcSet = photo ? photo.variants.map((w) => `/media/${photo.id}/${w}.webp ${w}w`).join(", ") : undefined;
   return (
     <section id="author" className="pt-32 pb-20 hero-gradient scroll-mt-24" aria-labelledby="author-heading">
       <div className="container mx-auto px-4">
@@ -22,7 +24,7 @@ export default function AboutAuthor({ name, title, photo, instagramUrl, children
           <div className="mx-auto w-full max-w-xs">
             {src ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={src} alt={`Photo of ${name}`} width={photo!.width} height={photo!.height}
+              <img src={src} srcSet={srcSet} sizes="(min-width: 768px) 320px, 80vw" alt={`Photo of ${name}`} width={photo!.width} height={photo!.height}
                 className="w-full aspect-[4/5] object-cover rounded-3xl shadow-card" />
             ) : (
               <div className="w-full aspect-[4/5] rounded-3xl shadow-card bg-gradient-to-br from-blush-light to-lavender-light flex items-center justify-center">

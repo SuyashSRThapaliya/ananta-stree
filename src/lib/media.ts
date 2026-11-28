@@ -32,7 +32,7 @@ export async function ingestImage(buf: Buffer, originalName: string) {
   const key = `images/${randomUUID()}`;
   for (const w of variants) {
     const out = await base.clone().resize({ width: w, withoutEnlargement: true })
-      .flatten(meta.hasAlpha ? undefined : undefined).webp({ quality: 82 }).toBuffer();
+      .flatten(meta.hasAlpha ? undefined : undefined).webp({ quality: 88 }).toBuffer();
     await storage().put(`${key}/${w}.webp`, out, "image/webp");
   }
   const maxW = Math.min(w0, 3200);

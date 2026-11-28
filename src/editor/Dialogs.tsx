@@ -26,11 +26,44 @@ export function Modal({ title, onClose, children, footer, wide }: {
 
 export type MediaItem = { id: string; width: number; height: number; originalName: string };
 
+// Vercel rejects request bodies over 4.5 MB (error 413), so large photos are shrunk in the browser first.
+const UPLOAD_LIMIT = 4 * 1024 * 1024;
+
+async function shrinkForUpload(file: File): Promise<File> {
+  if (file.size <= UPLOAD_LIMIT) return file;
+  if (!/^image\/(jpeg|png|webp|avif|heic|heif)$/i.test(file.type)) {
+    throw new Error("That image is over 4 MB. Please use a smaller file (GIF and SVG files can't be shrunk automatically).");
+  }
+  let bitmap: ImageBitmap;
+  try { bitmap = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+  catch { throw new Error("That image is over 4 MB and this browser couldn't shrink it. Please resize it and try again."); }
+  try {
+    for (const [maxSide, quality] of [[3200, 0.9], [2800, 0.85], [2400, 0.82], [2000, 0.8], [1600, 0.78]] as const) {
+      const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+      const w = Math.round(bitmap.width * scale), h = Math.round(bitmap.height * scale);
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) break;
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); // JPEG has no transparency
+      ctx.drawImage(bitmap, 0, 0, w, h);
+      const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", quality));
+      if (blob && blob.size <= UPLOAD_LIMIT) {
+        const name = file.name.replace(/\.[^.]+$/, "") + ".jpg";
+        return new File([blob], name, { type: "image/jpeg" });
+      }
+    }
+  } finally { bitmap.close(); }
+  throw new Error("That image is too large to upload even after shrinking. Please resize it and try again.");
+}
+
 export async function uploadImage(file: File): Promise<MediaItem> {
+  const ready = await shrinkForUpload(file);
   const fd = new FormData();
-  fd.append("file", file);
+  fd.append("file", ready);
   const res = await fetch("/api/admin/media", { method: "POST", body: fd });
   const body = await res.json().catch(() => ({}));
+  if (res.status === 413) throw new Error("That image is too large to upload. Please use one under 4 MB.");
   if (!res.ok) throw new Error(body.error ?? `Upload failed (${res.status}). Your post is safe; try again.`);
   return body as MediaItem;
 }

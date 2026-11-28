@@ -20,7 +20,7 @@ export async function GET() {
 export async function POST(req: Request) {
   const denied = await guard(); if (denied) return denied;
   const len = Number(req.headers.get("content-length") ?? 0);
-  if (len > MAX_UPLOAD_BYTES + 100_000) return Response.json({ error: "Images must be 15 MB or smaller." }, { status: 413 });
+  if (len > MAX_UPLOAD_BYTES + 100_000) return Response.json({ error: "Images must be 4 MB or smaller." }, { status: 413 });
   let file: File | null = null;
   try { file = (await req.formData()).get("file") as File | null; } catch { /* fallthrough */ }
   if (!file || typeof file === "string") return Response.json({ error: "Choose an image to upload." }, { status: 400 });
