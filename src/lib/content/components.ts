@@ -135,6 +135,20 @@ export const COMPONENTS: ComponentSpec[] = [
     defaults: { caption: "", rows: [] },
   },
   {
+    type: "gallery",
+    label: "Image gallery",
+    description: "Two or more photos shown side by side in a grid.",
+    fields: [
+      { name: "images", label: "Photos", type: "rows", addLabel: "Add photo", fields: [
+        { name: "mediaId", label: "Photo", type: "media" },
+        { name: "alt", label: "Alt text (describe the photo)", type: "text" },
+      ] },
+      { name: "caption", label: "Caption (optional)", type: "text" },
+      { name: "columns", label: "Photos per row", type: "select", options: [["2", "2"], ["3", "3"]] },
+    ],
+    defaults: { images: [], caption: "", columns: "3" },
+  },
+  {
     type: "definitionBox",
     label: "Definition",
     description: "Define a term in plain language where readers first need it.",
@@ -147,7 +161,7 @@ export const COMPONENTS: ComponentSpec[] = [
 ];
 
 /** Blocks offered in this site's editor menu. (Others still render if present.) */
-export const MENU_COMPONENTS = ["figure", "clinical", "ethicsCase", "definitionBox"];
+export const MENU_COMPONENTS = ["figure", "gallery", "clinical", "ethicsCase", "definitionBox"];
 
 export const COMPONENT_MAP = Object.fromEntries(COMPONENTS.map((c) => [c.type, c]));
 export const COMPONENT_TYPES = COMPONENTS.map((c) => c.type);

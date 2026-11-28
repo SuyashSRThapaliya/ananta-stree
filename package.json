@@ -18,7 +18,8 @@
     "vercel-build": "tsx scripts/migrate.ts && next build",
     "backup": "bash scripts/ops/backup.sh",
     "restore": "bash scripts/ops/restore.sh",
-    "test:all": "vitest run && playwright test"
+    "test:all": "vitest run && playwright test",
+    "import:wordpress": "tsx scripts/import-wordpress.ts"
   },
   "engines": {
     "node": ">=20.9"
@@ -41,9 +42,11 @@
     "autoprefixer": "^10.7.1",
     "better-auth": "^1.7.28",
     "drizzle-orm": "^0.45.4",
+    "fast-xml-parser": "^5.12.1",
     "framer-motion": "^14.14.0",
     "lucide-react": "^0.462.0",
     "next": "^16.4.6",
+    "node-html-parser": "^9.0.7",
     "nodemailer": "^10.6.1",
     "pg": "^8.23.1",
     "postcss": "^8.5.34",

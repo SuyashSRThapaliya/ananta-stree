@@ -25,6 +25,9 @@ export default function ArticleView(p: ArticleViewProps) {
   const enc = encodeURIComponent(p.url);
   const updated = p.updatedAt && p.publishedAt && p.updatedAt.getTime() - p.publishedAt.getTime() > 60 * 60 * 1000;
   const largest = p.featured?.variants[p.featured.variants.length - 1];
+  const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const bodyStart = norm(plainText(p.doc).slice(0, 400));
+  const lead = p.description && !bodyStart.startsWith(norm(p.description.replace(/…$/, "")).slice(0, 60)) ? p.description : "";
   return (
     <>
       <section className="pt-32 pb-16 hero-gradient">
@@ -76,7 +79,7 @@ export default function ArticleView(p: ArticleViewProps) {
       <section className="py-12 bg-background">
         <div className="container mx-auto px-4">
           <article className={`max-w-3xl mx-auto ${p.layout === "literary" ? "text-[1.15rem]" : ""}`}>
-            {p.description && <p className="text-xl text-muted-foreground leading-relaxed mb-8 font-medium">{p.description}</p>}
+            {lead && <p className="text-xl text-muted-foreground leading-relaxed mb-8 font-medium">{lead}</p>}
             <div className="as-prose">{body}</div>
 
             {cites.length > 0 && (

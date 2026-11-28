@@ -1,0 +1,16 @@
+{
+  "_help": "Which WordPress item goes where. Keys are WordPress post IDs. status: publish (keeps its original date) or draft. category: nourish | soothe | love | philosophy. topics: sub-topic slugs. skip: true to leave it out.",
+  "87":  { "category": "philosophy", "topics": [], "status": "publish" },
+  "118": { "category": "nourish", "topics": ["nutrition", "food-wellness"], "status": "publish" },
+  "212": { "category": "soothe", "topics": ["wellness"], "status": "publish" },
+  "233": { "category": "love", "topics": ["self-love"], "status": "publish" },
+  "279": { "category": "soothe", "topics": ["pcos"], "status": "publish" },
+  "66":  { "category": "philosophy", "topics": [], "status": "draft" },
+  "314": { "category": "soothe", "topics": ["pcos"], "status": "draft" },
+  "1":   { "skip": true, "_why": "WordPress 'About' page: the new site has its own About page" },
+  "71":  { "skip": true, "_why": "WordPress 'Home' page" },
+  "165": { "skip": true, "_why": "empty page" },
+  "172": { "skip": true, "_why": "older draft of post 212" },
+  "210": { "skip": true, "_why": "empty page" },
+  "277": { "skip": true, "_why": "empty page" }
+}

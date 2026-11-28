@@ -96,3 +96,18 @@ Backups: `npm run backup` / `npm run restore` (see `scripts/ops`).
 | Privacy / Terms text | `src/app/(site)/privacy/page.tsx`, `src/app/(site)/terms/page.tsx` |
 
 The menu's sub-topic addresses (`nutrition`, `recipes`, `food-wellness`, `yoga`, `pcos`, `wellness`, `self-love`, `self-care`, `growth`) are fixed. Their display names can be changed under **Topics** in the dashboard.
+
+---
+
+## 5. Importing posts from WordPress
+
+`scripts/import-wordpress.ts` brings posts and pages from a WordPress export (`Tools → Export → Export all`) into the site: text and formatting, photos (copied into the site's own image storage), galleries, original publication dates, sections and topics. Old WordPress links (e.g. `/the-art-of-self-love/`) redirect to the new article pages.
+
+1. Edit `scripts/wordpress-map.json` to choose each item's section, topics, and whether it's published or a draft (or skipped).
+2. Point the terminal at the **live** site (same values as in Vercel) and do a dry run first:
+   ```bash
+   source ~/my-secrets/ananta-import.sh      # export DATABASE_URL=… and the S3_* values
+   npm run import:wordpress -- path/to/export.xml --dry-run
+   npm run import:wordpress -- path/to/export.xml
+   ```
+Running it again skips anything already imported. Keep the WordPress site until you've checked every photo arrived.

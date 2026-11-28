@@ -48,6 +48,13 @@ export function ComponentView({ node, getPos, deleteNode, selected }: ReactNodeV
               <strong>{FIGURE_KINDS.find(([v]) => v === str(d.figureKind))?.[1] ?? "Figure"}.</strong> {str(d.caption) || <em>No caption</em>}
             </figcaption>
           </figure>
+        ) : type === "gallery" && Array.isArray(d.images) && d.images.length ? (
+          <div className="ed-gallery">
+            {(d.images as Record<string, string>[]).filter((x) => x.mediaId).map((x, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={i} src={`/media/${x.mediaId}/preview.webp`} alt={x.alt ?? ""} />
+            ))}
+          </div>
         ) : (
           <p className="ed-block-summary">{summary(type, d) || <em>Empty. Click Edit to fill it in.</em>}</p>
         )}

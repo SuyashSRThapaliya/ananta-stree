@@ -5,7 +5,7 @@ import { Icon } from "./icons";
 import { COMPONENTS, MENU_COMPONENTS } from "@/lib/content/components";
 
 export const TEXT_COLORS: [string, string][] = [
-  ["#1c2a44", "Navy (default)"], ["#0f6b6b", "Teal"], ["#5b6170", "Gray"], ["#9b2c2c", "Red"], ["#7a4b00", "Amber"],
+  ["#1c2a44", "Default"], ["#1a7a89", "Teal"], ["#d1769f", "Rose"], ["#6b5b4f", "Brown"], ["#5f7f6b", "Sage"],
 ];
 
 function Menu({ label, icon, text, children, testId, width }: { label: string; icon?: string; text?: string; children: (close: () => void) => ReactNode; testId?: string; width?: number }) {

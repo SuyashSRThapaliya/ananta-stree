@@ -63,6 +63,8 @@ const FONT_FAMILIES: Record<string, string> = { serif: "f-serif", "sans-serif": 
 const FONT_SIZES: Record<string, string> = { small: "fs-small", large: "fs-large", "x-large": "fs-xlarge" };
 export const TEXT_COLORS: Record<string, string> = {
   "#1c2a44": "c-navy", "#0f6b6b": "c-teal", "#5b6170": "c-gray", "#9b2c2c": "c-red", "#7a4b00": "c-amber",
+  // Ananta Stree palette (also used by posts imported from WordPress)
+  "#1a7a89": "c-wpteal", "#d1769f": "c-rose", "#6b5b4f": "c-brown", "#5f7f6b": "c-sage",
 };
 
 function applyMarks(text: ReactNode, marks: Mark[], ctx: RenderContext): ReactNode {
@@ -160,6 +162,20 @@ export function renderNode(node: Node, ctx: RenderContext): ReactNode {
     case "modelCompare": return <ModelCompare key={k} d={d} />;
     case "ethicsCase": return <EthicsCase key={k} d={d} />;
     case "policyTable": return <PolicyTable key={k} d={d} ctx={ctx} />;
+    case "gallery": {
+      const items = ((Array.isArray(d.images) ? d.images : []) as Record<string, string>[])
+        .map((it) => ({ m: ctx.media.get(s(it.mediaId)), alt: s(it.alt) })).filter((x) => x.m);
+      if (!items.length) return null;
+      const cols = s(d.columns) === "2" || items.length === 2 ? 2 : 3;
+      return (
+        <figure key={k} className={`gallery gallery-${cols}`}>
+          <div className="gallery-grid">
+            {items.map((x, i) => <ImageEl key={i} m={x.m!} alt={x.alt} sizes={`(max-width: 640px) 50vw, ${Math.round(760 / cols)}px`} />)}
+          </div>
+          {s(d.caption) && <figcaption>{s(d.caption)}</figcaption>}
+        </figure>
+      );
+    }
     case "definitionBox":
       return (
         <aside key={k} className="block definition-box" aria-label={`Definition: ${s(d.term)}`}>
@@ -234,8 +250,8 @@ function Figure({ d, ctx }: { d: Record<string, unknown>; ctx: RenderContext }) 
   return (
     <figure className={`figure ${s(d.size) === "wide" ? "figure-wide" : ""}`}>
       {m ? <ImageEl m={m} alt={s(d.alt)} style={style} sizes={s(d.size) === "wide" ? "(max-width: 1000px) 100vw, 960px" : undefined} /> : null}
-      <figcaption>
-        <span className="figure-kind">{kind}.</span> {s(d.caption)}
+      {(s(d.caption) || s(d.measured) || s(d.notice) || s(d.credit) || s(d.sourceTitle)) && <figcaption>
+        {s(d.figureKind) !== "photograph" && <><span className="figure-kind">{kind}.</span>{" "}</>}{s(d.caption)}
         {s(d.measured) && <span className="figure-line"><strong>What was measured:</strong> {s(d.measured)}</span>}
         {s(d.notice) && <span className="figure-line"><strong>Notice:</strong> {s(d.notice)}</span>}
         {(s(d.credit) || s(d.sourceTitle)) && (
@@ -245,7 +261,7 @@ function Figure({ d, ctx }: { d: Record<string, unknown>; ctx: RenderContext }) 
             {s(d.sourceTitle) && (href ? <>Source: <a href={href} rel="noopener noreferrer">{s(d.sourceTitle)}</a></> : <>Source: {s(d.sourceTitle)}</>)}
           </span>
         )}
-      </figcaption>
+      </figcaption>}
     </figure>
   );
 }

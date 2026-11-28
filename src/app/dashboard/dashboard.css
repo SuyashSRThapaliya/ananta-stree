@@ -287,3 +287,5 @@ img, svg { max-width: 100%; height: auto; }
 .story-card header { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--b-muted); font-size: 13px; }
 .story-card h3 { margin: 6px 0; font: 600 16px var(--ed-sans); }
 .story-card p { white-space: pre-wrap; margin: 6px 0 10px; }
+.ed-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ed-gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }

@@ -332,6 +332,14 @@
   .as-prose .figure .figure-credit { @apply text-xs; }
   @media (min-width: 1024px) { .as-prose .figure-wide { margin-left: -4rem; margin-right: -4rem; } }
 
+  .as-prose .c-wpteal { color: #1a7a89; } .as-prose .c-rose { color: #d1769f; } .as-prose .c-brown { color: #6b5b4f; } .as-prose .c-sage { color: #5f7f6b; }
+  /* Photos: keep the whole image visible, even tall phone photos */
+  .as-prose .figure img { max-height: 85vh; width: auto; max-width: 100%; margin-left: auto; margin-right: auto; object-fit: contain; }
+  .as-prose .gallery { @apply my-10; }
+  .as-prose .gallery-grid { @apply grid gap-3 grid-cols-2; }
+  @media (min-width: 640px) { .as-prose .gallery-3 .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .as-prose .gallery-grid img { @apply w-full h-full rounded-2xl shadow-card; aspect-ratio: 3 / 4; object-fit: cover; }
+  .as-prose .gallery figcaption { @apply mt-3 text-sm text-muted-foreground text-center; }
   .as-prose .block { @apply floating-card p-6 md:p-8 my-10; }
   .as-prose .block:hover { transform: none; }
   .as-prose .block > * + * { margin-top: 1rem; }
